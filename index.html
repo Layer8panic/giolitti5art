@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2B4C7E">
+<meta name="description" content="App per studiare l'Italia di Giolitti e prepararsi con sicurezza all'interrogazione orale di storia.">
+<title>L'Italia di Giolitti – Studia e preparati all'interrogazione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#FBF7EF; --card:#FFFFFF; --card2:#FFFDF8; --ink:#1F2430; --soft:#5B6273; --line:#E6DFD1;
+  --blue:#2B4C7E; --blue-l:#E7EEF8; --gold:#9A6A1E; --gold-l:#FBF0DC;
+  --green:#2E7D5B; --green-l:#E3F3EA; --red:#B5473A; --red-l:#F8E5E2;
+  --fs:18px; --r:16px;
+}
+body.dark{
+  --bg:#14171F; --card:#1E2330; --card2:#232838; --ink:#ECEEF3; --soft:#A7AEBE; --line:#323A4C;
+  --blue:#8FB2E8; --blue-l:#253452; --gold:#E3B866; --gold-l:#3A3122;
+  --green:#5CC395; --green-l:#1F3A2F; --red:#E58A7E; --red-l:#43272A;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding-bottom:100px;-webkit-text-size-adjust:100%}
+body.big{--fs:21px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.5rem} h2{font-size:1.32rem} h3{font-size:1.1rem}
+p{margin:.4rem 0 .8rem}
+button{font:inherit;cursor:pointer;border:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.top{background:#2B4C7E;color:#fff;padding:16px 0 20px}
+body.dark header.top{background:#1B2B47}
+header.top h1{color:#fff}
+header.top p{opacity:.92;margin:.2rem 0 0;font-size:.95rem}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:12px;background:#2B4C7E;color:#fff;font-weight:700;min-height:52px;text-align:center}
+body.dark .btn{background:#3D63A0}
+.btn.alt{background:var(--blue-l);color:var(--blue)}
+.btn.green{background:#2E7D5B} .btn.red{background:#B5473A} .btn.gold{background:#9A6A1E}
+.btn.small{min-height:40px;padding:8px 14px;font-size:.88rem}
+.btn.full{width:100%}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.muted{color:var(--soft);font-size:.92rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ricorda{background:var(--gold-l);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}
+.ricorda b{color:var(--gold)}
+.info{background:var(--blue-l);border-radius:12px;padding:12px 14px;margin:12px 0}
+ul.dots{padding-left:1.1rem;margin:.4rem 0} ul.dots li{margin:.4rem 0}
+.kw{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;margin:3px 4px 3px 0;font-weight:700;font-size:.9rem}
+.spk{background:var(--blue-l);color:var(--blue);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;min-height:36px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav.tabs button{background:none;color:var(--soft);display:flex;flex-direction:column;align-items:center;font-size:.7rem;padding:6px 2px;border-radius:10px;flex:1;min-height:56px;max-width:110px}
+nav.tabs button svg{width:24px;height:24px;margin-bottom:2px}
+nav.tabs button.on{color:var(--blue);background:var(--blue-l);font-weight:700}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.tile .ic{font-size:1.6rem}
+.tile span{font-size:.85rem;color:var(--soft)}
+.hero{background:linear-gradient(135deg,#2E7D5B,#2B4C7E);color:#fff;border:none}
+.hero .muted{color:rgba(255,255,255,.88)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.parts .pr{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;margin:8px 0;font-size:.9rem}
+
+.lesson-list button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:8px 0;display:flex;gap:12px;align-items:center}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800}
+.num.done{background:#2E7D5B;color:#fff}
+.timeline{position:relative;padding-left:24px;margin:8px 0}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.tl{position:relative;margin:0 0 12px}
+.tl:before{content:"";position:absolute;left:-22px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--card);box-shadow:0 0 0 2px var(--gold)}
+.tl b{color:var(--blue)}
+
+.flip{perspective:1200px;margin:14px 0}
+.fc{position:relative;min-height:320px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.07);overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--card2)}
+.face .q{font-family:Fraunces,serif;font-size:1.25rem;font-weight:600}
+.hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:var(--soft)}
+select{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;min-height:54px}
+.opt.ok{border-color:var(--green);background:var(--green-l)}
+.opt.no{border-color:var(--red);background:var(--red-l)}
+.opt:disabled{cursor:default;opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px}
+.fb.ok{background:var(--green-l)} .fb.no{background:var(--red-l)}
+
+.prof{display:flex;gap:12px;align-items:flex-start}
+.prof .av{flex:0 0 48px;height:48px;border-radius:50%;background:var(--gold-l);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.bubble{background:var(--card2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:14px 16px;font-family:Fraunces,serif;font-size:1.15rem;font-weight:600;flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue);font-size:1.4rem}
+.steps5{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:10px 0}
+.steps5 div{background:var(--blue-l);border-radius:10px;padding:10px;font-size:.9rem}
+.steps5 b{display:block;color:var(--blue)}
+.dots-step{display:flex;gap:6px;margin:6px 0 10px}
+.dots-step i{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.dots-step i.on{background:var(--blue)}
+.voto{font-family:Fraunces,serif;font-size:3rem;font-weight:800;color:var(--green);line-height:1}
+
+.breath{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.circle{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#A9C4E8,#2B4C7E);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.1rem;transform:scale(.6);transition:transform 4s ease-in-out;text-align:center;padding:14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1F2430;color:#fff;padding:12px 18px;border-radius:12px;font-size:.95rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+details summary{font-weight:700;cursor:pointer}
+.err{border-left:4px solid var(--red);padding:6px 10px;margin:8px 0;background:var(--red-l);border-radius:8px;font-size:.92rem}
+@media (max-width:380px){ .grid{grid-template-columns:1fr} nav.tabs button{font-size:.62rem} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+@media print{ nav.tabs,.toast,header .pill,button{display:none!important} body{padding:0} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap" style="padding-top:0;padding-bottom:0">
+    <div class="toprow">
+      <span class="pill">📜 Storia · Verifica orale</span>
+      <span style="display:none;gap:6px" id="topBtns">
+        <button class="pill" id="darkBtn" aria-label="Tema chiaro o scuro">🌙</button>
+        <button class="pill" id="bigBtn" aria-label="Ingrandisci il testo">A+</button>
+      </span>
+    </div>
+    <h1 style="margin-top:12px">L'Italia di Giolitti (1903-1914)</h1>
+    <p>Studia con calma, ripassa e arriva all'interrogazione sicuro di te.</p>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+<div class="wrap" id="static"><div class="card" style="border:2px solid #9A6A1E;background:#FBF0DC"><b>⚠️ Stai vedendo la versione semplice.</b><p>Il programma con cui hai aperto il file (per esempio l'anteprima di WhatsApp) non fa funzionare l'app interattiva: quiz, carte e prova non sono attivi.</p><p><b>Per usare l'app completa:</b><br>📱 <b>Android</b>: tocca i tre puntini ⋮ in alto → <b>Apri con</b> → <b>Chrome</b>.<br>🍏 <b>iPhone</b>: apri il link dell'app in <b>Safari</b>, oppure apri il file da un computer.</p><p>Intanto qui sotto puoi studiare tutte le lezioni e le domande.</p></div>
+<h2>📖 Le lezioni</h2>
+<details class="card"><summary><b>1. 🌾 La crisi di fine Ottocento</b></summary><div class="info"><b>In breve:</b> Alla fine dell'Ottocento l'Italia è un Paese <b>agricolo e povero</b>. La gente protesta, lo Stato risponde con la forza e il re viene ucciso.</div><ul class="dots"><li>Nelle campagne c'era tanta <b>miseria</b>: i contadini mangiavano quasi solo <b>mais guasto</b> e si ammalavano di <b>pellagra</b>.</li><li>I governi dopo l'Unità d'Italia fecero grandi opere e il <b>pareggio di bilancio</b>, ma non risolsero i problemi di ogni giorno della gente.</li><li>Per questo <b>milioni di italiani</b> partivano per cercare lavoro all'estero (<b>emigrazione</b>).</li><li><b>Maggio 1898, Milano</b>: la gente protesta perché il <b>prezzo del pane</b> è aumentato. Il generale <b>Bava Beccaris</b> fa sparare con i <b>cannoni</b> sulla folla: più di cento morti.</li><li><b>29 luglio 1900, Monza</b>: l'anarchico <b>Gaetano Bresci</b> uccide il re <b>Umberto I</b> per vendicare i morti di Milano (il re aveva premiato Bava Beccaris).</li><li>La monarchia capisce che bisogna <b>cambiare</b> il modo di governare.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> Segui la catena: <b>pane più caro</b> → <b>cannonate a Milano (1898)</b> → <b>il re ucciso a Monza (1900)</b> → <b>serve un cambiamento</b>.</div><p><b>Pellagra</b>: Grave malattia causata dalla cattiva alimentazione, cioè dal mangiare quasi solo mais guasto o mal conservato.</p><p><b>Regicidio</b>: L'uccisione del re (Umberto I, a Monza, nel 1900).</p></details>
+<details class="card"><summary><b>2. 🤝 La svolta: Giolitti e il nuovo ruolo dello Stato</b></summary><div class="info"><b>In breve:</b> Il nuovo re cambia strada: <b>dialogo</b> invece di <b>repressione</b>. Il protagonista di questo periodo è <b>Giovanni Giolitti</b>.</div><ul class="dots"><li>Il nuovo re <b>Vittorio Emanuele III</b> affida il governo al liberale <b>Zanardelli</b>, che sceglie <b>Giolitti</b> come <b>Ministro dell'Interno</b>.</li><li>Nel <b>1903</b> Giolitti diventa <b>Presidente del Consiglio</b> e guida l'Italia quasi senza pause fino al <b>1914</b>: è l'<b>età giolittiana</b>.</li><li>Il <b>Partito Socialista Italiano</b> nasce nel <b>1892</b> (a Genova). Vince la linea <b>riformista</b> di <b>Filippo Turati</b>, che vuole collaborare con Giolitti per ottenere riforme per i lavoratori.</li><li>L'idea nuova di Giolitti: negli scioperi lo Stato <b>non usa la forza</b>, ma resta <b>neutrale</b>, come un <b>arbitro</b> tra imprenditori e operai.</li><li>Giolitti riconosce come legali i <b>sindacati</b> e le <b>camere del lavoro</b>: gli operai possono chiedere salari migliori e si riduce il rischio di rivoluzioni violente.</li><li>Nel <b>1906</b> nasce la <b>CGL</b>, il sindacato che unisce i lavoratori.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> Giolitti = <b>arbitro</b>. Lo Stato <b>non spara</b> sugli scioperi: <b>ascolta</b> e resta neutrale.</div><p><b>Riformisti e massimalisti</b>: I riformisti (Turati) volevano migliorare la vita dei lavoratori con riforme passo dopo passo; i massimalisti (Mussolini) volevano subito la rivoluzione socialista.</p><p><b>Partito e sindacato</b>: Il partito (PSI) fa politica in Parlamento; il sindacato (CGL) difende salari e condizioni di lavoro nelle fabbriche.</p></details>
+<details class="card"><summary><b>3. 🏭 Il decollo industriale</b></summary><div class="info"><b>In breve:</b> Tra fine Ottocento e inizio Novecento l'Italia vive un forte <b>sviluppo dell'industria</b>, soprattutto al Nord.</div><ul class="dots"><li>L'industria cresce nel <b>Triangolo Industriale</b>: <b>Milano, Torino e Genova</b>.</li><li>Il <b>PIL</b> cresce in media del <b>6,7% all'anno</b>.</li><li>Aiuta molto l'<b>energia idroelettrica</b>.</li><li>Crescono i settori <b>siderurgico</b>, <b>chimico</b>, della <b>gomma</b> (con la <b>Pirelli</b>) e dell'<b>automobile</b> (con la <b>FIAT</b>, nata a <b>Torino nel 1899</b>).</li><li>Il governo fa <b>protezionismo</b>: mette <b>dazi</b> alti sulle merci straniere.</li><li>Nel <b>1905</b> lo Stato <b>nazionalizza le ferrovie</b> (nascono le Ferrovie dello Stato) e diventa il primo cliente dell'industria meccanica e siderurgica.</li><li><b>Francesco Cirio</b> diffonde i <b>cibi in scatola</b> (pomodori pelati e piselli): cambia il modo di mangiare delle famiglie.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> Il <b>triangolo</b> ha 3 punte: <b>Mi</b>lano, <b>To</b>rino, <b>Ge</b>nova. Due date: <b>FIAT 1899</b>, <b>ferrovie 1905</b>.</div><p><b>Protezionismo</b>: Politica che protegge le industrie del Paese mettendo dazi alti sulle merci straniere.</p><p><b>Nazionalizzare</b>: Far passare qualcosa sotto il controllo dello Stato (come le ferrovie nel 1905).</p></details>
+<details class="card"><summary><b>4. 🚢 Il Sud, l'emigrazione e le riforme sociali</b></summary><div class="info"><b>In breve:</b> Il Nord cresce, ma il <b>Sud resta indietro</b>. Molti italiani emigrano. Intanto Giolitti fa <b>leggi per proteggere i lavoratori</b>.</div><ul class="dots"><li>Il <b>Mezzogiorno</b> resta agricolo e arretrato, dominato dal <b>latifondo</b>: i grandi proprietari non modernizzano e i contadini restano poverissimi.</li><li>Per il Sud lo Stato fa poche opere speciali: l'<b>Acquedotto Pugliese</b> e il polo siderurgico di <b>Bagnoli</b> (Napoli). Ma non bastano a colmare il <b>divario</b>.</li><li><b>Grande emigrazione</b>: tra il <b>1876 e il 1914</b> partono <b>oltre 13 milioni</b> di italiani, dal Sud e dal Nord, verso le <b>Americhe</b> e l'<b>Europa</b>.</li><li>Le testimonianze degli emigranti raccontano il <b>dolore</b> di lasciare casa, la fatica dei viaggi in <b>piroscafo</b> e la <b>speranza</b> di una vita migliore.</li><li><b>Riforme del 1904</b>: età minima per lavorare <b>12 anni</b>; vietato il lavoro di <b>notte</b> e <b>sottoterra</b> per donne e minori; nasce il <b>congedo di maternità</b>.</li><li>Diventano obbligatorie le <b>assicurazioni</b> contro <b>infortuni, invalidità e vecchiaia</b>.</li><li>Le <b>scuole elementari</b> passano dai Comuni allo <b>Stato</b>, per combattere l'analfabetismo.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> Due numeri vicini: <b>12</b> anni (età minima per lavorare, 1904) e <b>13</b> milioni (gli emigranti).</div><p><b>Divario Nord-Sud</b>: La grande differenza di ricchezza e sviluppo tra il Nord industriale e il Sud agricolo.</p><p><b>Previdenza</b>: Le tutele per i lavoratori contro infortuni, invalidità e vecchiaia.</p></details>
+<details class="card"><summary><b>5. 🗳️ Il voto per tutti gli uomini e il ritorno dei cattolici</b></summary><div class="info"><b>In breve:</b> Nel <b>1912</b> quasi tutti gli uomini possono votare. Nel <b>1913</b> Giolitti fa un accordo con i <b>cattolici</b>: il <b>Patto Gentiloni</b>.</div><ul class="dots"><li><b>1912</b>: nasce il <b>suffragio universale maschile</b>. Votano gli uomini con <b>21 anni</b> se sanno leggere e scrivere, oppure con <b>30 anni</b> (o con il servizio militare fatto) se analfabeti.</li><li>Gli elettori passano da <b>3,3</b> a <b>8,6 milioni</b>: operai e contadini entrano per la prima volta nella vita politica.</li><li>Nel <b>1870</b>, dopo la presa di Roma, papa <b>Pio IX</b> aveva vietato ai cattolici di fare politica e votare: il <b>Non Expedit</b>.</li><li>Nel <b>1891</b> papa <b>Leone XIII</b> scrive l'enciclica <b>Rerum Novarum</b>: difende i diritti dei lavoratori e i giusti salari, ma rifiuta la lotta di classe socialista. Nascono sindacati e cooperative cattoliche.</li><li><b>1913, Patto Gentiloni</b>: accordo tra Giolitti e l'<b>Unione Elettorale Cattolica</b> per fermare l'avanzata dei <b>socialisti</b>.</li><li>I cattolici votano i candidati liberali che promettono di <b>non fare leggi contro la Chiesa</b> e di opporsi al <b>divorzio</b>. Giolitti vince le elezioni del 1913.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> Il voto: <b>21</b> se sai leggere, <b>30</b> se no. Poi <b>1912 il voto</b>, <b>1913 il Patto</b>: due anni di fila!</div><p><b>Suffragio universale maschile</b>: Il diritto di voto dato a tutti i cittadini maschi (secondo l'età prevista dalla legge del 1912).</p><p><b>Non Expedit</b>: Il divieto di Pio IX (1870) che teneva i cattolici fuori dalla politica.</p></details>
+<details class="card"><summary><b>6. 🕳️ Le ombre di Giolitti</b></summary><div class="info"><b>In breve:</b> Giolitti fece molte riforme, ma fu anche molto <b>criticato</b>.</div><ul class="dots"><li><b>Trasformismo</b>: Giolitti cercava sempre maggioranze in Parlamento con <b>accordi personali</b> e <b>scambi di favori</b> con deputati di partiti diversi, mettendo da parte le idee.</li><li>Lo storico <b>Gaetano Salvemini</b> lo chiamò <b>“ministro della malavita”</b>: lo accusava di sfruttare il degrado del Sud, tollerando <b>brogli elettorali</b>, <b>corruzione</b> e pressioni della malavita per far eleggere deputati fedeli.</li><li>Per avere i voti del Sud, Giolitti <b>non fece una vera riforma agraria</b> e difese i privilegi dei <b>grandi proprietari terrieri</b>.</li><li>Già nel <b>1893</b> era stato coinvolto nello <b>scandalo della Banca Romana</b> (accusata di stampare banconote false per finanziare politici), ma ne uscì indenne.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> Le <b>ombre</b>: <b>trasformismo</b> (favori), <b>“ministro della malavita”</b> (Salvemini), <b>niente riforma agraria</b>, <b>Banca Romana</b> (1893).</div><p><b>Trasformismo e clientelismo</b>: Creare maggioranze in Parlamento con scambi di favori personali e concessioni locali, soprattutto al Sud.</p><p><b>Brogli elettorali</b>: Imbrogli durante le elezioni.</p></details>
+<details class="card"><summary><b>7. 🏜️ La guerra di Libia e la fine dell'età giolittiana</b></summary><div class="info"><b>In breve:</b> Nel <b>1911</b> l'Italia fa guerra per conquistare la <b>Libia</b>. La guerra divide i socialisti e porta, nel <b>1914</b>, alla fine dell'età giolittiana.</div><ul class="dots"><li>I <b>nazionalisti</b> di <b>Enrico Corradini</b> chiamano l'Italia <b>“nazione proletaria”</b> e spingono per avere colonie (anche per gli emigranti).</li><li>Nel <b>settembre 1911</b> Giolitti avvia la <b>conquista della Libia</b>.</li><li>L'Italia vince: con il <b>Trattato di Losanna (1912)</b> ottiene la Libia.</li><li>Ma la conquista <b>delude</b>: Salvemini la chiama <b>“scatolone di sabbia”</b>, perché non ha risorse da sfruttare subito.</li><li>La guerra <b>spacca il Partito Socialista</b>: vincono i <b>massimalisti</b> di <b>Benito Mussolini</b>, che cacciano i riformisti. Finisce il dialogo con Giolitti.</li><li><b>Marzo 1914</b>: Giolitti si <b>dimette</b>; arriva il conservatore <b>Antonio Salandra</b>.</li><li><b>Giugno 1914</b>: la <b>Settimana Rossa</b>, scioperi e scontri violenti in <b>Romagna e Marche</b>. È la <b>fine dell'età giolittiana</b>.</li></ul><div class="ricorda">💡 <b>Ricorda:</b> La fine in 3 passi: <b>Libia</b> spacca i socialisti → <b>marzo 1914</b> Giolitti se ne va → <b>giugno 1914</b> Settimana Rossa.</div><p><b>Nazione proletaria</b>: Idea di Corradini: l'Italia è una nazione povera di risorse ma ricca di braccia, contro le nazioni ricche (“capitaliste”).</p><p><b>Scatolone di sabbia</b>: Il nome che Salvemini diede alla Libia, povera di risorse.</p></details>
+<div class="card"><h3>🕰️ Linea del tempo</h3><ul class="dots"><li><b>1870</b>: Presa di Roma: Pio IX impone il Non Expedit</li><li><b>1876-1914</b>: Grande emigrazione: oltre 13 milioni di italiani partono</li><li><b>1891</b>: Leone XIII scrive la Rerum Novarum</li><li><b>1892</b>: Nasce il Partito Socialista Italiano (Genova)</li><li><b>1893</b>: Scandalo della Banca Romana</li><li><b>1898</b>: Milano: Bava Beccaris spara sulla folla</li><li><b>1899</b>: Nasce la FIAT a Torino</li><li><b>1900</b>: Bresci uccide il re Umberto I a Monza</li><li><b>1903</b>: Giolitti Presidente del Consiglio: inizia l'età giolittiana</li><li><b>1904</b>: Riforme per lavoratori, donne, minori e scuola</li><li><b>1905</b>: Nazionalizzazione delle ferrovie</li><li><b>1906</b>: Nasce la CGL</li><li><b>1911</b>: Inizia la guerra di Libia</li><li><b>1912</b>: Suffragio universale maschile e Trattato di Losanna</li><li><b>1913</b>: Patto Gentiloni</li><li><b>1914</b>: Dimissioni di Giolitti (marzo) e Settimana Rossa (giugno)</li></ul></div>
+<h2>🃏 Domande e risposte</h2><p class="muted">Leggi la domanda, rispondi ad alta voce, poi tocca per vedere la risposta.</p>
+<h3 style="margin-top:16px">1. La crisi di fine Ottocento</h3>
+<details><summary>Com'era l'Italia alla fine dell'Ottocento?</summary><p style="margin:.5rem 0 0">Era un Paese soprattutto agricolo e povero: nelle campagne c'era molta miseria, i contadini mangiavano mais guasto e si ammalavano di pellagra, e tanti emigravano all'estero.</p></details>
+<details><summary>Che cos'era la pellagra e da cosa era causata?</summary><p style="margin:.5rem 0 0">Era una grave malattia causata dalla cattiva alimentazione: i contadini più poveri mangiavano quasi solo mais guasto o mal conservato.</p></details>
+<details><summary>Che cosa successe a Milano nel maggio 1898?</summary><p style="margin:.5rem 0 0">La gente protestava per l'aumento del prezzo del pane. L'esercito del generale Bava Beccaris sparò con i cannoni sulla folla: morirono più di cento persone.</p></details>
+<details><summary>Perché Gaetano Bresci uccise il re Umberto I?</summary><p style="margin:.5rem 0 0">L'anarchico Bresci uccise il re a Monza il 29 luglio 1900 per vendicare i morti di Milano del 1898. Il re aveva premiato il generale Bava Beccaris.</p></details>
+<details><summary>Quale svolta politica fece il nuovo re Vittorio Emanuele III?</summary><p style="margin:.5rem 0 0">Affidò il governo al liberale Zanardelli, con Giolitti Ministro dell'Interno. Iniziò una fase di dialogo con i lavoratori invece della repressione.</p></details>
+<h3 style="margin-top:16px">2. Giolitti e il nuovo Stato</h3>
+<details><summary>Quando ci fu l'età giolittiana e chi ne fu il protagonista?</summary><p style="margin:.5rem 0 0">Dal 1903 al 1914. Il protagonista fu Giovanni Giolitti, più volte Presidente del Consiglio, che modernizzò l'Italia facendo entrare le masse nello Stato.</p></details>
+<details><summary>Che posizione ebbe il Partito Socialista guidato da Filippo Turati?</summary><p style="margin:.5rem 0 0">Il PSI, nato nel 1892, seguì la linea riformista di Turati: collaborare con Giolitti per ottenere riforme e diritti per i lavoratori.</p></details>
+<details><summary>Quale principio introdusse Giolitti sugli scioperi?</summary><p style="margin:.5rem 0 0">Lo Stato doveva restare neutrale, come un arbitro tra imprenditori e operai, senza usare la forza per fermare gli scioperi.</p></details>
+<details><summary>Come aiutò Giolitti i sindacati e i lavoratori?</summary><p style="margin:.5rem 0 0">Riconobbe come legali i sindacati e le camere del lavoro: gli operai potevano chiedere salari migliori e diminuiva il rischio di rivoluzioni violente.</p></details>
+<details><summary>Che cos'era la CGL e quando nacque?</summary><p style="margin:.5rem 0 0">Era il sindacato che univa i lavoratori, nato nel 1906. Difendeva salari e condizioni di lavoro nelle fabbriche, mentre il partito (PSI) faceva politica in Parlamento.</p></details>
+<details><summary>Che differenza c'era tra riformisti e massimalisti?</summary><p style="margin:.5rem 0 0">I riformisti (Turati) volevano migliorare la vita dei lavoratori con riforme graduali; i massimalisti (Mussolini) volevano subito la rivoluzione socialista.</p></details>
+<h3 style="margin-top:16px">3. Il decollo industriale</h3>
+<details><summary>Dove si concentrò lo sviluppo industriale italiano?</summary><p style="margin:.5rem 0 0">Nel Triangolo Industriale: Milano, Torino e Genova. Qui il PIL crebbe in media del 6,7% all'anno.</p></details>
+<details><summary>Quali settori industriali crebbero e quali aziende nacquero?</summary><p style="margin:.5rem 0 0">Crebbero siderurgia, chimica, gomma con la Pirelli e automobile con la FIAT, nata a Torino nel 1899. Aiutò l'energia idroelettrica.</p></details>
+<details><summary>Come sostenne l'industria lo Stato?</summary><p style="margin:.5rem 0 0">Con il protezionismo, cioè dazi sulle merci straniere, e con la nazionalizzazione delle ferrovie nel 1905: lo Stato diventò il primo cliente delle industrie meccaniche e siderurgiche.</p></details>
+<details><summary>Quale novità portò Francesco Cirio?</summary><p style="margin:.5rem 0 0">Diffuse su larga scala i cibi in scatola di metallo, come pomodori pelati e piselli, cambiando l'alimentazione e l'esportazione.</p></details>
+<h3 style="margin-top:16px">4. Sud, emigrazione e riforme</h3>
+<details><summary>Com'era il Sud durante l'età giolittiana?</summary><p style="margin:.5rem 0 0">Restò agricolo e arretrato, dominato dal latifondo: i grandi proprietari non modernizzavano le colture e i contadini restavano poverissimi.</p></details>
+<details><summary>Quali opere pubbliche fece il governo per il Sud?</summary><p style="margin:.5rem 0 0">Leggi speciali per l'Acquedotto Pugliese e per il polo siderurgico di Bagnoli a Napoli. Però non bastarono a colmare il divario.</p></details>
+<details><summary>Quanto fu grande l'emigrazione tra il 1876 e il 1914?</summary><p style="margin:.5rem 0 0">Partirono oltre 13 milioni di italiani, dal Nord e dal Sud, verso le Americhe e l'Europa, per sfuggire alla miseria.</p></details>
+<details><summary>Che cosa raccontano le testimonianze degli emigranti?</summary><p style="margin:.5rem 0 0">Il dolore di lasciare la propria terra, la fatica dei viaggi in piroscafo e la grande speranza di una vita migliore con il lavoro all'estero.</p></details>
+<details><summary>Quali riforme protessero donne e minori?</summary><p style="margin:.5rem 0 0">Nel 1904: età minima per lavorare 12 anni, divieto di lavoro notturno e sottoterra per donne e minori, e congedo di maternità.</p></details>
+<details><summary>Quali tutele per lavoratori e scuola introdusse Giolitti?</summary><p style="margin:.5rem 0 0">Assicurazioni obbligatorie contro infortuni, invalidità e vecchiaia; le scuole elementari passarono dai Comuni allo Stato per combattere l'analfabetismo.</p></details>
+<h3 style="margin-top:16px">5. Il voto e i cattolici</h3>
+<details><summary>In cosa consisteva la riforma elettorale del 1912?</summary><p style="margin:.5rem 0 0">Introdusse il suffragio universale maschile: votavano gli uomini di 21 anni se sapevano leggere e scrivere, o di 30 anni (o con servizio militare) se analfabeti.</p></details>
+<details><summary>Come cambiò il numero degli elettori nel 1912?</summary><p style="margin:.5rem 0 0">Passò da 3,3 a 8,6 milioni: operai e contadini poterono partecipare alla vita democratica.</p></details>
+<details><summary>Come la Rerum Novarum di Leone XIII favorì l'impegno sociale dei cattolici?</summary><p style="margin:.5rem 0 0">L'enciclica del 1891 difese i diritti dei lavoratori e i giusti salari, fece nascere sindacati e cooperative cattoliche, ma rifiutò la lotta di classe socialista.</p></details>
+<details><summary>Che cos'era il Patto Gentiloni del 1913?</summary><p style="margin:.5rem 0 0">Un accordo elettorale tra Giolitti e l'Unione Elettorale Cattolica: i cattolici votavano i liberali che promettevano di difendere la Chiesa e di opporsi al divorzio.</p></details>
+<details><summary>Quale divieto papale fu superato con il Patto Gentiloni?</summary><p style="margin:.5rem 0 0">Il Non Expedit di Pio IX (1870), che vietava ai cattolici di votare. Così rientrarono in politica e frenarono i socialisti.</p></details>
+<h3 style="margin-top:16px">6. Le ombre di Giolitti</h3>
+<details><summary>Che cos'era il trasformismo di Giolitti?</summary><p style="margin:.5rem 0 0">Cercare sempre maggioranze in Parlamento con accordi personali e scambi di favori con deputati di partiti diversi, mettendo da parte le idee.</p></details>
+<details><summary>Perché Salvemini chiamò Giolitti “ministro della malavita”?</summary><p style="margin:.5rem 0 0">Lo accusava di sfruttare il degrado del Sud, tollerando brogli elettorali, corruzione e pressioni della malavita per far eleggere deputati fedeli.</p></details>
+<details><summary>Perché Giolitti non fece una vera riforma agraria al Sud?</summary><p style="margin:.5rem 0 0">Per mantenere il consenso politico nel Mezzogiorno: così difese i privilegi dei grandi proprietari terrieri e dei latifondisti.</p></details>
+<details><summary>In quale scandalo fu coinvolto Giolitti nel 1893?</summary><p style="margin:.5rem 0 0">Lo scandalo della Banca Romana, accusata di aver stampato banconote false per finanziare politici. Giolitti ne uscì indenne grazie alla sua abilità.</p></details>
+<h3 style="margin-top:16px">7. La Libia e la fine</h3>
+<details><summary>Perché l'Italia fece la guerra di Libia nel 1911?</summary><p style="margin:.5rem 0 0">Giolitti cedette alle pressioni dei nazionalisti di Corradini e dei gruppi finanziari, che volevano prestigio internazionale e terre coloniali per gli emigranti.</p></details>
+<details><summary>Che cosa voleva dire “nazione proletaria”?</summary><p style="margin:.5rem 0 0">Era un'idea di Corradini: l'Italia era una nazione povera di risorse ma ricca di braccia per l'emigrazione, contro le nazioni ricche e imperialiste.</p></details>
+<details><summary>Come finì la guerra di Libia e come fu giudicata?</summary><p style="margin:.5rem 0 0">L'Italia vinse e ottenne la Libia con il Trattato di Losanna (1912). Ma fu una delusione: Salvemini la chiamò “scatolone di sabbia”.</p></details>
+<details><summary>Che conseguenze ebbe la guerra di Libia sui socialisti?</summary><p style="margin:.5rem 0 0">Spaccò il partito: vinsero i massimalisti di Benito Mussolini, che cacciarono i riformisti. Finì il dialogo con Giolitti.</p></details>
+<details><summary>Che cos'era la Settimana Rossa del giugno 1914?</summary><p style="margin:.5rem 0 0">Una settimana di scioperi generali e scontri violenti, guidati da anarchici e socialisti in Romagna e Marche. Segnò la fine dell'età giolittiana.</p></details>
+<details><summary>Quando e perché si dimise Giolitti?</summary><p style="margin:.5rem 0 0">Nel marzo 1914, davanti alla crescita delle posizioni politiche estreme. Lo sostituì il conservatore Antonio Salandra.</p></details></div>
+
+<nav class="tabs" id="tabs" style="display:none" aria-label="Menu principale">
+  <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inizio</button>
+  <button data-v="impara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Impara</button>
+  <button data-v="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Ripassa</button>
+  <button data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>Quiz</button>
+  <button data-v="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Prova</button>
+  <button data-v="calma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Calma</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= DATI ================= */
+const PARTI = ["La crisi di fine Ottocento","Giolitti e il nuovo Stato","Il decollo industriale","Sud, emigrazione e riforme","Il voto e i cattolici","Le ombre di Giolitti","La Libia e la fine"];
+
+const LEZIONI = [
+{ t:"La crisi di fine Ottocento", ic:"🌾",
+  breve:"Alla fine dell'Ottocento l'Italia è un Paese <b>agricolo e povero</b>. La gente protesta, lo Stato risponde con la forza e il re viene ucciso.",
+  punti:[
+   "Nelle campagne c'era tanta <b>miseria</b>: i contadini mangiavano quasi solo <b>mais guasto</b> e si ammalavano di <b>pellagra</b>.",
+   "I governi dopo l'Unità d'Italia fecero grandi opere e il <b>pareggio di bilancio</b>, ma non risolsero i problemi di ogni giorno della gente.",
+   "Per questo <b>milioni di italiani</b> partivano per cercare lavoro all'estero (<b>emigrazione</b>).",
+   "<b>Maggio 1898, Milano</b>: la gente protesta perché il <b>prezzo del pane</b> è aumentato. Il generale <b>Bava Beccaris</b> fa sparare con i <b>cannoni</b> sulla folla: più di cento morti.",
+   "<b>29 luglio 1900, Monza</b>: l'anarchico <b>Gaetano Bresci</b> uccide il re <b>Umberto I</b> per vendicare i morti di Milano (il re aveva premiato Bava Beccaris).",
+   "La monarchia capisce che bisogna <b>cambiare</b> il modo di governare."
+  ],
+  ricorda:"Segui la catena: <b>pane più caro</b> → <b>cannonate a Milano (1898)</b> → <b>il re ucciso a Monza (1900)</b> → <b>serve un cambiamento</b>.",
+  gloss:[["Pellagra","Grave malattia causata dalla cattiva alimentazione, cioè dal mangiare quasi solo mais guasto o mal conservato."],["Regicidio","L'uccisione del re (Umberto I, a Monza, nel 1900)."]]
+},
+{ t:"La svolta: Giolitti e il nuovo ruolo dello Stato", ic:"🤝",
+  breve:"Il nuovo re cambia strada: <b>dialogo</b> invece di <b>repressione</b>. Il protagonista di questo periodo è <b>Giovanni Giolitti</b>.",
+  punti:[
+   "Il nuovo re <b>Vittorio Emanuele III</b> affida il governo al liberale <b>Zanardelli</b>, che sceglie <b>Giolitti</b> come <b>Ministro dell'Interno</b>.",
+   "Nel <b>1903</b> Giolitti diventa <b>Presidente del Consiglio</b> e guida l'Italia quasi senza pause fino al <b>1914</b>: è l'<b>età giolittiana</b>.",
+   "Il <b>Partito Socialista Italiano</b> nasce nel <b>1892</b> (a Genova). Vince la linea <b>riformista</b> di <b>Filippo Turati</b>, che vuole collaborare con Giolitti per ottenere riforme per i lavoratori.",
+   "L'idea nuova di Giolitti: negli scioperi lo Stato <b>non usa la forza</b>, ma resta <b>neutrale</b>, come un <b>arbitro</b> tra imprenditori e operai.",
+   "Giolitti riconosce come legali i <b>sindacati</b> e le <b>camere del lavoro</b>: gli operai possono chiedere salari migliori e si riduce il rischio di rivoluzioni violente.",
+   "Nel <b>1906</b> nasce la <b>CGL</b>, il sindacato che unisce i lavoratori."
+  ],
+  ricorda:"Giolitti = <b>arbitro</b>. Lo Stato <b>non spara</b> sugli scioperi: <b>ascolta</b> e resta neutrale.",
+  gloss:[["Riformisti e massimalisti","I riformisti (Turati) volevano migliorare la vita dei lavoratori con riforme passo dopo passo; i massimalisti (Mussolini) volevano subito la rivoluzione socialista."],["Partito e sindacato","Il partito (PSI) fa politica in Parlamento; il sindacato (CGL) difende salari e condizioni di lavoro nelle fabbriche."]]
+},
+{ t:"Il decollo industriale", ic:"🏭",
+  breve:"Tra fine Ottocento e inizio Novecento l'Italia vive un forte <b>sviluppo dell'industria</b>, soprattutto al Nord.",
+  punti:[
+   "L'industria cresce nel <b>Triangolo Industriale</b>: <b>Milano, Torino e Genova</b>.",
+   "Il <b>PIL</b> cresce in media del <b>6,7% all'anno</b>.",
+   "Aiuta molto l'<b>energia idroelettrica</b>.",
+   "Crescono i settori <b>siderurgico</b>, <b>chimico</b>, della <b>gomma</b> (con la <b>Pirelli</b>) e dell'<b>automobile</b> (con la <b>FIAT</b>, nata a <b>Torino nel 1899</b>).",
+   "Il governo fa <b>protezionismo</b>: mette <b>dazi</b> alti sulle merci straniere.",
+   "Nel <b>1905</b> lo Stato <b>nazionalizza le ferrovie</b> (nascono le Ferrovie dello Stato) e diventa il primo cliente dell'industria meccanica e siderurgica.",
+   "<b>Francesco Cirio</b> diffonde i <b>cibi in scatola</b> (pomodori pelati e piselli): cambia il modo di mangiare delle famiglie."
+  ],
+  ricorda:"Il <b>triangolo</b> ha 3 punte: <b>Mi</b>lano, <b>To</b>rino, <b>Ge</b>nova. Due date: <b>FIAT 1899</b>, <b>ferrovie 1905</b>.",
+  gloss:[["Protezionismo","Politica che protegge le industrie del Paese mettendo dazi alti sulle merci straniere."],["Nazionalizzare","Far passare qualcosa sotto il controllo dello Stato (come le ferrovie nel 1905)."]]
+},
+{ t:"Il Sud, l'emigrazione e le riforme sociali", ic:"🚢",
+  breve:"Il Nord cresce, ma il <b>Sud resta indietro</b>. Molti italiani emigrano. Intanto Giolitti fa <b>leggi per proteggere i lavoratori</b>.",
+  punti:[
+   "Il <b>Mezzogiorno</b> resta agricolo e arretrato, dominato dal <b>latifondo</b>: i grandi proprietari non modernizzano e i contadini restano poverissimi.",
+   "Per il Sud lo Stato fa poche opere speciali: l'<b>Acquedotto Pugliese</b> e il polo siderurgico di <b>Bagnoli</b> (Napoli). Ma non bastano a colmare il <b>divario</b>.",
+   "<b>Grande emigrazione</b>: tra il <b>1876 e il 1914</b> partono <b>oltre 13 milioni</b> di italiani, dal Sud e dal Nord, verso le <b>Americhe</b> e l'<b>Europa</b>.",
+   "Le testimonianze degli emigranti raccontano il <b>dolore</b> di lasciare casa, la fatica dei viaggi in <b>piroscafo</b> e la <b>speranza</b> di una vita migliore.",
+   "<b>Riforme del 1904</b>: età minima per lavorare <b>12 anni</b>; vietato il lavoro di <b>notte</b> e <b>sottoterra</b> per donne e minori; nasce il <b>congedo di maternità</b>.",
+   "Diventano obbligatorie le <b>assicurazioni</b> contro <b>infortuni, invalidità e vecchiaia</b>.",
+   "Le <b>scuole elementari</b> passano dai Comuni allo <b>Stato</b>, per combattere l'analfabetismo."
+  ],
+  ricorda:"Due numeri vicini: <b>12</b> anni (età minima per lavorare, 1904) e <b>13</b> milioni (gli emigranti).",
+  gloss:[["Divario Nord-Sud","La grande differenza di ricchezza e sviluppo tra il Nord industriale e il Sud agricolo."],["Previdenza","Le tutele per i lavoratori contro infortuni, invalidità e vecchiaia."]]
+},
+{ t:"Il voto per tutti gli uomini e il ritorno dei cattolici", ic:"🗳️",
+  breve:"Nel <b>1912</b> quasi tutti gli uomini possono votare. Nel <b>1913</b> Giolitti fa un accordo con i <b>cattolici</b>: il <b>Patto Gentiloni</b>.",
+  punti:[
+   "<b>1912</b>: nasce il <b>suffragio universale maschile</b>. Votano gli uomini con <b>21 anni</b> se sanno leggere e scrivere, oppure con <b>30 anni</b> (o con il servizio militare fatto) se analfabeti.",
+   "Gli elettori passano da <b>3,3</b> a <b>8,6 milioni</b>: operai e contadini entrano per la prima volta nella vita politica.",
+   "Nel <b>1870</b>, dopo la presa di Roma, papa <b>Pio IX</b> aveva vietato ai cattolici di fare politica e votare: il <b>Non Expedit</b>.",
+   "Nel <b>1891</b> papa <b>Leone XIII</b> scrive l'enciclica <b>Rerum Novarum</b>: difende i diritti dei lavoratori e i giusti salari, ma rifiuta la lotta di classe socialista. Nascono sindacati e cooperative cattoliche.",
+   "<b>1913, Patto Gentiloni</b>: accordo tra Giolitti e l'<b>Unione Elettorale Cattolica</b> per fermare l'avanzata dei <b>socialisti</b>.",
+   "I cattolici votano i candidati liberali che promettono di <b>non fare leggi contro la Chiesa</b> e di opporsi al <b>divorzio</b>. Giolitti vince le elezioni del 1913."
+  ],
+  ricorda:"Il voto: <b>21</b> se sai leggere, <b>30</b> se no. Poi <b>1912 il voto</b>, <b>1913 il Patto</b>: due anni di fila!",
+  gloss:[["Suffragio universale maschile","Il diritto di voto dato a tutti i cittadini maschi (secondo l'età prevista dalla legge del 1912)."],["Non Expedit","Il divieto di Pio IX (1870) che teneva i cattolici fuori dalla politica."]]
+},
+{ t:"Le ombre di Giolitti", ic:"🕳️",
+  breve:"Giolitti fece molte riforme, ma fu anche molto <b>criticato</b>.",
+  punti:[
+   "<b>Trasformismo</b>: Giolitti cercava sempre maggioranze in Parlamento con <b>accordi personali</b> e <b>scambi di favori</b> con deputati di partiti diversi, mettendo da parte le idee.",
+   "Lo storico <b>Gaetano Salvemini</b> lo chiamò <b>“ministro della malavita”</b>: lo accusava di sfruttare il degrado del Sud, tollerando <b>brogli elettorali</b>, <b>corruzione</b> e pressioni della malavita per far eleggere deputati fedeli.",
+   "Per avere i voti del Sud, Giolitti <b>non fece una vera riforma agraria</b> e difese i privilegi dei <b>grandi proprietari terrieri</b>.",
+   "Già nel <b>1893</b> era stato coinvolto nello <b>scandalo della Banca Romana</b> (accusata di stampare banconote false per finanziare politici), ma ne uscì indenne."
+  ],
+  ricorda:"Le <b>ombre</b>: <b>trasformismo</b> (favori), <b>“ministro della malavita”</b> (Salvemini), <b>niente riforma agraria</b>, <b>Banca Romana</b> (1893).",
+  gloss:[["Trasformismo e clientelismo","Creare maggioranze in Parlamento con scambi di favori personali e concessioni locali, soprattutto al Sud."],["Brogli elettorali","Imbrogli durante le elezioni."]]
+},
+{ t:"La guerra di Libia e la fine dell'età giolittiana", ic:"🏜️",
+  breve:"Nel <b>1911</b> l'Italia fa guerra per conquistare la <b>Libia</b>. La guerra divide i socialisti e porta, nel <b>1914</b>, alla fine dell'età giolittiana.",
+  punti:[
+   "I <b>nazionalisti</b> di <b>Enrico Corradini</b> chiamano l'Italia <b>“nazione proletaria”</b> e spingono per avere colonie (anche per gli emigranti).",
+   "Nel <b>settembre 1911</b> Giolitti avvia la <b>conquista della Libia</b>.",
+   "L'Italia vince: con il <b>Trattato di Losanna (1912)</b> ottiene la Libia.",
+   "Ma la conquista <b>delude</b>: Salvemini la chiama <b>“scatolone di sabbia”</b>, perché non ha risorse da sfruttare subito.",
+   "La guerra <b>spacca il Partito Socialista</b>: vincono i <b>massimalisti</b> di <b>Benito Mussolini</b>, che cacciano i riformisti. Finisce il dialogo con Giolitti.",
+   "<b>Marzo 1914</b>: Giolitti si <b>dimette</b>; arriva il conservatore <b>Antonio Salandra</b>.",
+   "<b>Giugno 1914</b>: la <b>Settimana Rossa</b>, scioperi e scontri violenti in <b>Romagna e Marche</b>. È la <b>fine dell'età giolittiana</b>."
+  ],
+  ricorda:"La fine in 3 passi: <b>Libia</b> spacca i socialisti → <b>marzo 1914</b> Giolitti se ne va → <b>giugno 1914</b> Settimana Rossa.",
+  gloss:[["Nazione proletaria","Idea di Corradini: l'Italia è una nazione povera di risorse ma ricca di braccia, contro le nazioni ricche (“capitaliste”)."],["Scatolone di sabbia","Il nome che Salvemini diede alla Libia, povera di risorse."]]
+}
+];
+
+const LINEA = [
+ ["1870","Presa di Roma: Pio IX impone il Non Expedit"],
+ ["1876-1914","Grande emigrazione: oltre 13 milioni di italiani partono"],
+ ["1891","Leone XIII scrive la Rerum Novarum"],
+ ["1892","Nasce il Partito Socialista Italiano (Genova)"],
+ ["1893","Scandalo della Banca Romana"],
+ ["1898","Milano: Bava Beccaris spara sulla folla"],
+ ["1899","Nasce la FIAT a Torino"],
+ ["1900","Bresci uccide il re Umberto I a Monza"],
+ ["1903","Giolitti Presidente del Consiglio: inizia l'età giolittiana"],
+ ["1904","Riforme per lavoratori, donne, minori e scuola"],
+ ["1905","Nazionalizzazione delle ferrovie"],
+ ["1906","Nasce la CGL"],
+ ["1911","Inizia la guerra di Libia"],
+ ["1912","Suffragio universale maschile e Trattato di Losanna"],
+ ["1913","Patto Gentiloni"],
+ ["1914","Dimissioni di Giolitti (marzo) e Settimana Rossa (giugno)"]
+];
+
+/* [parte, domanda, risposta, parole chiave] */
+const DOMANDE = [
+[0,"Com'era l'Italia alla fine dell'Ottocento?","Era un Paese soprattutto agricolo e povero: nelle campagne c'era molta miseria, i contadini mangiavano mais guasto e si ammalavano di pellagra, e tanti emigravano all'estero.",["agricola e povera","pellagra","emigrazione"]],
+[0,"Che cos'era la pellagra e da cosa era causata?","Era una grave malattia causata dalla cattiva alimentazione: i contadini più poveri mangiavano quasi solo mais guasto o mal conservato.",["malattia","mais guasto","contadini poveri"]],
+[0,"Che cosa successe a Milano nel maggio 1898?","La gente protestava per l'aumento del prezzo del pane. L'esercito del generale Bava Beccaris sparò con i cannoni sulla folla: morirono più di cento persone.",["prezzo del pane","Bava Beccaris","cannoni sulla folla"]],
+[0,"Perché Gaetano Bresci uccise il re Umberto I?","L'anarchico Bresci uccise il re a Monza il 29 luglio 1900 per vendicare i morti di Milano del 1898. Il re aveva premiato il generale Bava Beccaris.",["Monza 1900","vendetta","Bava Beccaris premiato"]],
+[0,"Quale svolta politica fece il nuovo re Vittorio Emanuele III?","Affidò il governo al liberale Zanardelli, con Giolitti Ministro dell'Interno. Iniziò una fase di dialogo con i lavoratori invece della repressione.",["Zanardelli","Giolitti agli Interni","dialogo"]],
+[1,"Quando ci fu l'età giolittiana e chi ne fu il protagonista?","Dal 1903 al 1914. Il protagonista fu Giovanni Giolitti, più volte Presidente del Consiglio, che modernizzò l'Italia facendo entrare le masse nello Stato.",["1903-1914","Giovanni Giolitti","masse nello Stato"]],
+[1,"Che posizione ebbe il Partito Socialista guidato da Filippo Turati?","Il PSI, nato nel 1892, seguì la linea riformista di Turati: collaborare con Giolitti per ottenere riforme e diritti per i lavoratori.",["PSI 1892","Turati riformista","collaborare"]],
+[1,"Quale principio introdusse Giolitti sugli scioperi?","Lo Stato doveva restare neutrale, come un arbitro tra imprenditori e operai, senza usare la forza per fermare gli scioperi.",["Stato neutrale","arbitro","niente forza"]],
+[1,"Come aiutò Giolitti i sindacati e i lavoratori?","Riconobbe come legali i sindacati e le camere del lavoro: gli operai potevano chiedere salari migliori e diminuiva il rischio di rivoluzioni violente.",["sindacati legali","camere del lavoro","salari migliori"]],
+[1,"Che cos'era la CGL e quando nacque?","Era il sindacato che univa i lavoratori, nato nel 1906. Difendeva salari e condizioni di lavoro nelle fabbriche, mentre il partito (PSI) faceva politica in Parlamento.",["1906","sindacato","diritti dei lavoratori"]],
+[1,"Che differenza c'era tra riformisti e massimalisti?","I riformisti (Turati) volevano migliorare la vita dei lavoratori con riforme graduali; i massimalisti (Mussolini) volevano subito la rivoluzione socialista.",["riformisti = Turati","massimalisti = Mussolini","riforme o rivoluzione"]],
+[2,"Dove si concentrò lo sviluppo industriale italiano?","Nel Triangolo Industriale: Milano, Torino e Genova. Qui il PIL crebbe in media del 6,7% all'anno.",["Triangolo Industriale","Milano, Torino, Genova","6,7%"]],
+[2,"Quali settori industriali crebbero e quali aziende nacquero?","Crebbero siderurgia, chimica, gomma con la Pirelli e automobile con la FIAT, nata a Torino nel 1899. Aiutò l'energia idroelettrica.",["Pirelli","FIAT 1899","idroelettrico"]],
+[2,"Come sostenne l'industria lo Stato?","Con il protezionismo, cioè dazi sulle merci straniere, e con la nazionalizzazione delle ferrovie nel 1905: lo Stato diventò il primo cliente delle industrie meccaniche e siderurgiche.",["dazi","ferrovie 1905","Stato cliente"]],
+[2,"Quale novità portò Francesco Cirio?","Diffuse su larga scala i cibi in scatola di metallo, come pomodori pelati e piselli, cambiando l'alimentazione e l'esportazione.",["cibi in scatola","pomodori pelati","alimentazione"]],
+[3,"Com'era il Sud durante l'età giolittiana?","Restò agricolo e arretrato, dominato dal latifondo: i grandi proprietari non modernizzavano le colture e i contadini restavano poverissimi.",["arretrato","latifondo","contadini poveri"]],
+[3,"Quali opere pubbliche fece il governo per il Sud?","Leggi speciali per l'Acquedotto Pugliese e per il polo siderurgico di Bagnoli a Napoli. Però non bastarono a colmare il divario.",["Acquedotto Pugliese","Bagnoli","divario"]],
+[3,"Quanto fu grande l'emigrazione tra il 1876 e il 1914?","Partirono oltre 13 milioni di italiani, dal Nord e dal Sud, verso le Americhe e l'Europa, per sfuggire alla miseria.",["13 milioni","Nord e Sud","Americhe ed Europa"]],
+[3,"Che cosa raccontano le testimonianze degli emigranti?","Il dolore di lasciare la propria terra, la fatica dei viaggi in piroscafo e la grande speranza di una vita migliore con il lavoro all'estero.",["dolore del distacco","piroscafo","speranza"]],
+[3,"Quali riforme protessero donne e minori?","Nel 1904: età minima per lavorare 12 anni, divieto di lavoro notturno e sottoterra per donne e minori, e congedo di maternità.",["1904","12 anni","maternità"]],
+[3,"Quali tutele per lavoratori e scuola introdusse Giolitti?","Assicurazioni obbligatorie contro infortuni, invalidità e vecchiaia; le scuole elementari passarono dai Comuni allo Stato per combattere l'analfabetismo.",["assicurazioni","infortuni e vecchiaia","scuole allo Stato"]],
+[4,"In cosa consisteva la riforma elettorale del 1912?","Introdusse il suffragio universale maschile: votavano gli uomini di 21 anni se sapevano leggere e scrivere, o di 30 anni (o con servizio militare) se analfabeti.",["suffragio maschile","21 anni","30 se analfabeti"]],
+[4,"Come cambiò il numero degli elettori nel 1912?","Passò da 3,3 a 8,6 milioni: operai e contadini poterono partecipare alla vita democratica.",["3,3 milioni","8,6 milioni","masse popolari"]],
+[4,"Come la Rerum Novarum di Leone XIII favorì l'impegno sociale dei cattolici?","L'enciclica del 1891 difese i diritti dei lavoratori e i giusti salari, fece nascere sindacati e cooperative cattoliche, ma rifiutò la lotta di classe socialista.",["1891","diritti dei lavoratori","no lotta di classe"]],
+[4,"Che cos'era il Patto Gentiloni del 1913?","Un accordo elettorale tra Giolitti e l'Unione Elettorale Cattolica: i cattolici votavano i liberali che promettevano di difendere la Chiesa e di opporsi al divorzio.",["1913","Unione Elettorale Cattolica","no divorzio"]],
+[4,"Quale divieto papale fu superato con il Patto Gentiloni?","Il Non Expedit di Pio IX (1870), che vietava ai cattolici di votare. Così rientrarono in politica e frenarono i socialisti.",["Non Expedit","Pio IX","frenare i socialisti"]],
+[5,"Che cos'era il trasformismo di Giolitti?","Cercare sempre maggioranze in Parlamento con accordi personali e scambi di favori con deputati di partiti diversi, mettendo da parte le idee.",["maggioranze","scambi di favori","senza ideologie"]],
+[5,"Perché Salvemini chiamò Giolitti “ministro della malavita”?","Lo accusava di sfruttare il degrado del Sud, tollerando brogli elettorali, corruzione e pressioni della malavita per far eleggere deputati fedeli.",["Salvemini","brogli","Sud"]],
+[5,"Perché Giolitti non fece una vera riforma agraria al Sud?","Per mantenere il consenso politico nel Mezzogiorno: così difese i privilegi dei grandi proprietari terrieri e dei latifondisti.",["consenso al Sud","grandi proprietari","latifondisti"]],
+[5,"In quale scandalo fu coinvolto Giolitti nel 1893?","Lo scandalo della Banca Romana, accusata di aver stampato banconote false per finanziare politici. Giolitti ne uscì indenne grazie alla sua abilità.",["1893","Banca Romana","banconote false"]],
+[6,"Perché l'Italia fece la guerra di Libia nel 1911?","Giolitti cedette alle pressioni dei nazionalisti di Corradini e dei gruppi finanziari, che volevano prestigio internazionale e terre coloniali per gli emigranti.",["Corradini","nazionalisti","colonie per emigranti"]],
+[6,"Che cosa voleva dire “nazione proletaria”?","Era un'idea di Corradini: l'Italia era una nazione povera di risorse ma ricca di braccia per l'emigrazione, contro le nazioni ricche e imperialiste.",["Corradini","povera di risorse","ricca di braccia"]],
+[6,"Come finì la guerra di Libia e come fu giudicata?","L'Italia vinse e ottenne la Libia con il Trattato di Losanna (1912). Ma fu una delusione: Salvemini la chiamò “scatolone di sabbia”.",["Losanna 1912","delusione","scatolone di sabbia"]],
+[6,"Che conseguenze ebbe la guerra di Libia sui socialisti?","Spaccò il partito: vinsero i massimalisti di Benito Mussolini, che cacciarono i riformisti. Finì il dialogo con Giolitti.",["partito spaccato","Mussolini","fine del dialogo"]],
+[6,"Che cos'era la Settimana Rossa del giugno 1914?","Una settimana di scioperi generali e scontri violenti, guidati da anarchici e socialisti in Romagna e Marche. Segnò la fine dell'età giolittiana.",["giugno 1914","Romagna e Marche","fine età giolittiana"]],
+[6,"Quando e perché si dimise Giolitti?","Nel marzo 1914, davanti alla crescita delle posizioni politiche estreme. Lo sostituì il conservatore Antonio Salandra.",["marzo 1914","estremismi","Salandra"]]
+];
+
+/* [domanda, opzioni, indice giusto, spiegazione] */
+const QUIZ = [
+["Quali anni comprende l'età giolittiana?",["1870-1900","1903-1914","1915-1918","1892-1898"],1,"Giolitti guidò l'Italia quasi senza pause dal 1903 al 1914."],
+["Da cosa era causata la pellagra?",["Dall'acqua sporca","Dal mais guasto","Dal freddo","Dal lavoro in fabbrica"],1,"I contadini poveri mangiavano quasi solo mais guasto."],
+["Perché la gente protestò a Milano nel 1898?",["Per il voto","Per l'aumento del prezzo del pane","Per la guerra di Libia","Per le ferrovie"],1,"Il generale Bava Beccaris fece sparare sulla folla con i cannoni."],
+["Chi uccise il re Umberto I a Monza nel 1900?",["Bava Beccaris","Filippo Turati","Gaetano Bresci","Enrico Corradini"],2,"L'anarchico Bresci voleva vendicare i morti di Milano."],
+["Quale ruolo ebbe Giolitti nel governo Zanardelli?",["Ministro dell'Interno","Re","Generale","Papa"],0,"Il re Vittorio Emanuele III affidò il governo a Zanardelli, con Giolitti all'Interno."],
+["Cosa doveva fare lo Stato negli scioperi, secondo Giolitti?",["Usare l'esercito","Restare neutrale come un arbitro","Chiudere le fabbriche","Arrestare gli operai"],1,"Lo Stato non doveva usare la forza, ma fare da arbitro."],
+["Chi guidava i socialisti riformisti?",["Benito Mussolini","Filippo Turati","Antonio Salandra","Gaetano Salvemini"],1,"Turati voleva collaborare con Giolitti per ottenere riforme."],
+["In che anno nacque il Partito Socialista Italiano?",["1892","1903","1912","1870"],0,"Nacque a Genova nel 1892."],
+["Quali città formavano il Triangolo Industriale?",["Roma, Napoli, Bari","Milano, Torino, Genova","Venezia, Bologna, Firenze","Palermo, Napoli, Roma"],1,"Qui si concentrò lo sviluppo dell'industria."],
+["Quando nacque la FIAT a Torino?",["1899","1905","1912","1876"],0,"La FIAT fu fondata a Torino nel 1899."],
+["Che cosa fece lo Stato nel 1905?",["Nazionalizzò le ferrovie","Conquistò la Libia","Diede il voto a tutti","Firmò il Patto Gentiloni"],0,"Nacquero le Ferrovie dello Stato."],
+["Cosa sono i dazi del protezionismo?",["Tasse sulle merci straniere","Premi per gli emigranti","Leggi sulla scuola","Accordi con la Chiesa"],0,"Servivano a proteggere le industrie italiane."],
+["Per cosa è famoso Francesco Cirio?",["Le automobili","La gomma","I cibi in scatola","Le ferrovie"],2,"Pomodori pelati e piselli in scatola."],
+["Quale opera fu realizzata per il Sud?",["La Pirelli","L'Acquedotto Pugliese","La FIAT","Il Triangolo Industriale"],1,"Insieme al polo siderurgico di Bagnoli, ma non bastò."],
+["Quanti italiani emigrarono tra il 1876 e il 1914?",["Circa 1 milione","Oltre 13 milioni","3,3 milioni","8,6 milioni"],1,"Partirono dal Nord e dal Sud verso le Americhe e l'Europa."],
+["Quale età minima per lavorare fissarono le riforme del 1904?",["10 anni","12 anni","14 anni","18 anni"],1,"Furono anche protetti il lavoro femminile e la maternità."],
+["A chi passarono le scuole elementari?",["Alla Chiesa","Ai Comuni","Allo Stato","Ai privati"],2,"Passarono dai Comuni allo Stato per combattere l'analfabetismo."],
+["In che anno arrivò il suffragio universale maschile?",["1904","1912","1913","1898"],1,"Con la riforma elettorale del 1912."],
+["Con la legge del 1912, a che età votava un uomo analfabeta?",["18 anni","21 anni","25 anni","30 anni"],3,"21 anni per chi sapeva leggere e scrivere, 30 per gli analfabeti (o con servizio militare)."],
+["Quanti erano gli elettori dopo la riforma del 1912?",["3,3 milioni","8,6 milioni","13 milioni","1 milione"],1,"Prima erano 3,3 milioni."],
+["Che cos'era il Non Expedit?",["Una legge sulle ferrovie","Il divieto papale ai cattolici di votare","Un trattato di pace","Un sindacato"],1,"Lo impose Pio IX nel 1870."],
+["Chi scrisse l'enciclica Rerum Novarum nel 1891?",["Pio IX","Leone XIII","Giolitti","Turati"],1,"Difendeva i diritti dei lavoratori e i giusti salari."],
+["Perché Giolitti fece il Patto Gentiloni nel 1913?",["Per conquistare la Libia","Per fermare l'avanzata dei socialisti","Per nazionalizzare le ferrovie","Per aiutare gli emigranti"],1,"I cattolici votarono i candidati liberali di Giolitti."],
+["Che cos'è il trasformismo?",["Cambiare le industrie","Trovare maggioranze con scambi di favori","Trasformare il Sud con le riforme","Cambiare la legge elettorale"],1,"Accordi personali con deputati di partiti diversi."],
+["Chi chiamò Giolitti “ministro della malavita”?",["Corradini","Mussolini","Salvemini","Salandra"],2,"Gaetano Salvemini, per i brogli e la corruzione al Sud."],
+["In quale scandalo fu coinvolto Giolitti nel 1893?",["Banca Romana","Settimana Rossa","Patto Gentiloni","Trattato di Losanna"],0,"La banca era accusata di stampare banconote false."],
+["Chi chiamava l'Italia “nazione proletaria”?",["Enrico Corradini","Filippo Turati","Leone XIII","Francesco Cirio"],0,"Il capo dei nazionalisti, che spingeva per le colonie."],
+["Con quale trattato l'Italia ottenne la Libia?",["Trattato di Parigi","Trattato di Losanna","Patto Gentiloni","Trattato di Milano"],1,"Il Trattato di Losanna, nel 1912."],
+["Come Salvemini chiamò la Libia?",["Terra promessa","Scatolone di sabbia","Nazione proletaria","Isola del tesoro"],1,"Perché non aveva risorse da sfruttare subito."],
+["Chi guidava i socialisti massimalisti dopo la guerra di Libia?",["Filippo Turati","Benito Mussolini","Giovanni Giolitti","Antonio Salandra"],1,"Mussolini fece cacciare i riformisti dal partito."],
+["Chi sostituì Giolitti nel marzo 1914?",["Zanardelli","Antonio Salandra","Vittorio Emanuele III","Gentiloni"],1,"Il conservatore Antonio Salandra."],
+["Dove avvenne la Settimana Rossa del giugno 1914?",["Lombardia e Piemonte","Romagna e Marche","Sicilia e Calabria","Liguria e Toscana"],1,"Scioperi e scontri che chiusero l'età giolittiana."]
+];
+
+const FRASI_AVVIO = [
+ ["Crisi di fine Ottocento","«Alla fine dell'Ottocento l'Italia era un Paese agricolo e povero, dove i contadini…»"],
+ ["Milano 1898 e il re","«Nel maggio 1898 a Milano la gente protestava per il prezzo del pane e il generale Bava Beccaris…»"],
+ ["Età giolittiana","«L'età giolittiana va dal 1903 al 1914 e prende il nome da Giovanni Giolitti, che…»"],
+ ["Stato e scioperi","«Giolitti introdusse un principio nuovo: negli scioperi lo Stato doveva restare neutrale, come un arbitro…»"],
+ ["Industria","«All'inizio del Novecento l'industria crebbe soprattutto nel Triangolo Industriale, cioè Milano, Torino e Genova…»"],
+ ["Sud ed emigrazione","«Mentre il Nord cresceva, il Sud restava agricolo e arretrato, e tra il 1876 e il 1914 oltre 13 milioni di italiani…»"],
+ ["Riforme sociali","«Nel 1904 Giolitti approvò riforme importanti per proteggere i lavoratori, le donne e i minori…»"],
+ ["Voto e cattolici","«Nel 1912 arrivò il suffragio universale maschile e nel 1913 Giolitti strinse il Patto Gentiloni con i cattolici…»"],
+ ["Le critiche","«Giolitti fu molto criticato, soprattutto per il trasformismo e perché Salvemini lo chiamò ministro della malavita…»"],
+ ["Libia e fine","«Nel 1911 Giolitti avviò la guerra di Libia, spinto dai nazionalisti di Corradini. Questa guerra…»"]
+];
+
+const COLLEGA = [
+ "«Questo si collega al fatto che…»",
+ "«Per fare un esempio…»",
+ "«La causa principale fu…, e la conseguenza fu…»",
+ "«In conclusione, possiamo dire che…»"
+];
+
+const INCORAGGIA = [
+ "Stai andando benissimo. Ogni ripasso conta! 💪",
+ "Non serve essere perfetti: serve essere chiari.",
+ "Hai già studiato più di quanto pensi.",
+ "Un errore oggi è una risposta giusta domani.",
+ "Respira. Tu sai queste cose.",
+ "Parla piano: chi parla piano sembra sicuro.",
+ "Il professore vuole sentire cosa sai, non cosa non sai.",
+ "Una pausa di 3 secondi non è un errore: è pensare."
+];
+
+/* ================= STATO (salvato nel browser) ================= */
+const DEF = {lez:{}, known:{}, review:{}, qbPct:0, prove:0, days:[]};
+const S = Object.assign({}, DEF, load() || {});
+function load(){ try{ return JSON.parse(localStorage.getItem("gio_state_v1")) }catch(e){ return null } }
+function save(){ try{ localStorage.setItem("gio_state_v1", JSON.stringify(S)) }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate() }
+function studied(){ const t=today(); if(!S.days.includes(t)){ S.days.push(t); if(S.days.length>60) S.days.shift(); save() } }
+function pref(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v) }catch(e){ return null } }
+
+if(pref("ar_big")==="1") document.body.classList.add("big");
+const darkPref = pref("ar_dark");
+if(darkPref==="1" || (darkPref===null && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) document.body.classList.add("dark");
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2300) }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+function strip(h){ const d=document.createElement("div"); d.innerHTML=h; return d.textContent }
+
+/* --- Lettura ad alta voce --- */
+let voiceIt=null;
+function pickVoice(){ try{ const v=speechSynthesis.getVoices(); voiceIt=v.find(x=>/^it/i.test(x.lang))||null }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice }catch(e){}
+function speak(text){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(strip(text).replace(/(\d{4})-(\d{4})/g,"$1, $2"));
+    u.lang="it-IT"; u.rate=0.95; if(voiceIt) u.voice=voiceIt;
+    speechSynthesis.speak(u);
+  }catch(e){ toast("La lettura vocale non è disponibile su questo dispositivo") }
+}
+function shush(){ try{ speechSynthesis.cancel() }catch(e){} }
+const SPK = (id) => `<button class="spk" onclick="speak(document.getElementById('${id}').innerHTML)" aria-label="Ascolta">🔊 Ascolta</button>`;
+
+$("#bigBtn").onclick=()=>{ document.body.classList.toggle("big"); pref("ar_big",document.body.classList.contains("big")?"1":"0") };
+$("#darkBtn").onclick=()=>{ document.body.classList.toggle("dark"); pref("ar_dark",document.body.classList.contains("dark")?"1":"0") };
+
+/* ================= NAVIGAZIONE ================= */
+const VIEWS = {home, impara, carte, quiz, prova, calma};
+let timers=[];
+function clearTimers(){ timers.forEach(t=>{clearInterval(t);clearTimeout(t)}); timers=[] }
+function go(v){ if(location.hash!=="#"+v) location.hash=v; else render() }
+function curView(){ const v=(location.hash||"#home").slice(1).split("-")[0]; return VIEWS[v]?v:"home" }
+function render(){
+  clearTimers(); shush();
+  const v=curView();
+  document.querySelectorAll("#tabs button").forEach(b=>{ const on=b.dataset.v===v; b.classList.toggle("on",on); b.setAttribute("aria-current",on?"page":"false") });
+  VIEWS[v]();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{ if(b.dataset.v==="carte") cardFilter="smart"; go(b.dataset.v) });
+window.addEventListener("hashchange",render);
+
+/* ================= INIZIO ================= */
+function progress(){
+  const lez=Object.keys(S.lez).length, kn=Object.keys(S.known).length;
+  return {lez, kn, tot: Math.round((lez/LEZIONI.length)*25 + (kn/DOMANDE.length)*55 + S.qbPct*0.2)};
+}
+function partStats(p){ const ids=DOMANDE.map((d,i)=>i).filter(i=>DOMANDE[i][0]===p); return [ids.filter(i=>S.known[i]).length, ids.length] }
+function home(){
+  const p=progress(), rev=Object.keys(S.review).length;
+  const titolo = p.tot<10?"Iniziamo insieme 👋":p.tot<50?"Ottimo, continua così!":p.tot<85?"Ci sei quasi! 🚀":"Sei pronto per l'interrogazione! 🎉";
+  let consiglio, azione, label;
+  if(p.lez<LEZIONI.length){ consiglio=`Leggi la lezione ${p.lez+1}: bastano 3 minuti.`; azione=`go('impara-${firstUnread()}')`; label="📖 Leggi la prossima lezione" }
+  else if(rev>0){ consiglio=`Hai ${rev} domande da ripassare. Togliamole di mezzo!`; azione="cardFilter='rev';go('carte')"; label="🃏 Ripassa le difficili" }
+  else if(p.kn<DOMANDE.length){ consiglio="Gira le carte che non sai ancora."; azione="cardFilter='smart';go('carte')"; label="🃏 Ripasso intelligente" }
+  else { consiglio="Sai tutto! Ora prova un'interrogazione completa."; azione="go('prova')"; label="🎤 Interrogazione completa" }
+
+  app.innerHTML=`
+  <div class="card hero">
+    <div class="head-row"><h2 style="color:#fff">${titolo}</h2>${S.days.length?`<span class="pill">🔥 ${S.days.length} ${S.days.length===1?"giorno":"giorni"}</span>`:""}</div>
+    <div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${p.tot}%;background:#fff"></i></div>
+    <p class="muted" style="margin-top:8px">Preparazione: <b>${p.tot}%</b></p>
+    <p style="margin:.6rem 0 .8rem"><b>Il consiglio di oggi:</b> ${consiglio}</p>
+    <button class="btn full" style="background:#fff;color:#2B4C7E" onclick="${azione}">${label}</button>
+  </div>
+
+  <div class="grid">
+    <button class="tile" onclick="go('impara')"><span class="ic">📖</span><b>Impara</b><span>${p.lez}/${LEZIONI.length} lezioni lette</span></button>
+    <button class="tile" onclick="cardFilter='smart';go('carte')"><span class="ic">🃏</span><b>Ripassa</b><span>${p.kn}/${DOMANDE.length} domande sapute</span></button>
+    <button class="tile" onclick="go('quiz')"><span class="ic">✅</span><b>Quiz</b><span>Record: ${S.qbPct}%</span></button>
+    <button class="tile" onclick="go('prova')"><span class="ic">🎤</span><b>Prova l'orale</b><span>${S.prove||0} risposte fatte</span></button>
+  </div>
+
+  <div class="card parts">
+    <h3>Come vai in ogni parte</h3>
+    ${PARTI.map((n,i)=>{ const [k,t]=partStats(i); return `<div class="pr"><div><b>${i+1}.</b> ${n}<div class="bar"><i style="width:${k/t*100}%"></i></div></div><button class="btn alt small" onclick="cardFilter='${i}';go('carte')">${k}/${t}</button></div>` }).join("")}
+  </div>
+
+  <div class="info"><b>Come usare l'app, in 4 passi:</b>
+    <ol style="margin:.4rem 0 0;padding-left:1.2rem">
+      <li><b>Impara</b>: leggi (o ascolta 🔊) le ${LEZIONI.length} lezioni brevi.</li>
+      <li><b>Ripassa</b>: gira le carte con le domande del professore.</li>
+      <li><b>Quiz</b>: mettiti alla prova con le risposte multiple.</li>
+      <li><b>Prova</b>: simula l'interrogazione ad alta voce.</li>
+    </ol>
+  </div>
+  <button class="btn alt full" onclick="go('calma')">💙 Agitato? Trova la calma prima dell'interrogazione</button>
+  <p class="muted" style="text-align:center;margin-top:18px">${INCORAGGIA[Math.floor(Math.random()*INCORAGGIA.length)]}</p>
+  ${p.tot>0?`<p style="text-align:center"><button class="btn alt small" id="rst">Ricomincia da zero</button></p>`:""}`;
+  const r=$("#rst"); if(r) r.onclick=()=>{ if(r.dataset.ok){ Object.assign(S,JSON.parse(JSON.stringify(DEF))); save(); toast("Progressi azzerati"); home() } else { r.dataset.ok=1; r.textContent="Sicuro? Tocca di nuovo per cancellare tutto" } };
+}
+function firstUnread(){ for(let i=0;i<LEZIONI.length;i++) if(!S.lez[i]) return i; return 0 }
+
+/* ================= IMPARA ================= */
+function impara(){
+  const h=location.hash.split("-")[1];
+  if(h==="lampo") return lampo();
+  if(h!==undefined && LEZIONI[+h]) return lezione(+h);
+  app.innerHTML=`
+  <h2 style="margin-top:8px">📖 Impara</h2>
+  <p class="muted">Leggi una lezione alla volta. Bastano 3 minuti ciascuna. Puoi anche ascoltarle 🔊.</p>
+  <div class="lesson-list">
+    ${LEZIONI.map((l,i)=>`<button onclick="go('impara-${i}')"><span class="num ${S.lez[i]?"done":""}">${S.lez[i]?"✓":i+1}</span><span><b>${l.ic} ${l.t}</b><br><span class="muted">${S.lez[i]?"Letta":"Da leggere"}</span></span></button>`).join("")}
+  </div>
+  <button class="btn gold full" onclick="go('impara-lampo')">⚡ Ripasso lampo (5 minuti prima dell'interrogazione)</button>
+  <div class="card">
+    <div class="tag">Da tenere a mente</div>
+    <h3>🕰️ Linea del tempo</h3>
+    <div class="timeline">${LINEA.map(([d,t])=>`<div class="tl"><b>${d}</b> — ${t}</div>`).join("")}</div>
+  </div>`;
+}
+function lezione(i){
+  const l=LEZIONI[i];
+  app.innerHTML=`
+  <button class="btn alt small" style="margin-top:6px" onclick="go('impara')">← Tutte le lezioni</button>
+  <div class="card">
+    <div class="head-row"><div class="tag">Lezione ${i+1} di ${LEZIONI.length}</div>${SPK("lezTxt")}</div>
+    <div id="lezTxt">
+      <h2>${l.ic} ${l.t}</h2>
+      <div class="info"><b>In breve:</b> ${l.breve}</div>
+      <h3 style="margin-top:14px">I punti importanti</h3>
+      <ul class="dots">${l.punti.map(p=>`<li>${p}</li>`).join("")}</ul>
+      <div class="ricorda">💡 <b>Ricorda:</b> ${l.ricorda}</div>
+    </div>
+    <h3>Parole difficili</h3>
+    ${l.gloss.map(([w,d])=>`<p><b>${w}</b>: ${d}</p>`).join("")}
+  </div>
+  <div class="row">
+    <button class="btn green" onclick="fineLez(${i})">✓ Ho capito${i<LEZIONI.length-1?", avanti":""}</button>
+    <button class="btn alt" onclick="cardFilter='${i}';go('carte')">🃏 Ripassa questa parte</button>
+  </div>`;
+}
+function fineLez(i){ S.lez[i]=1; studied(); save(); toast(i<LEZIONI.length-1?"Lezione completata! 🎉":"Hai letto tutte le lezioni! 🏆"); go(i<LEZIONI.length-1?"impara-"+(i+1):"impara") }
+function lampo(){
+  app.innerHTML=`
+  <button class="btn alt small" style="margin-top:6px" onclick="go('impara')">← Indietro</button>
+  <div class="card">
+    <div class="head-row"><div class="tag">⚡ Ripasso lampo</div>${SPK("lampoTxt")}</div>
+    <div id="lampoTxt">
+      <h2>Tutta l'età giolittiana in 5 minuti</h2>
+      ${LEZIONI.map((l,i)=>`<div class="ricorda"><b>${i+1}. ${l.t}</b><br>${l.ricorda}</div>`).join("")}
+      <h3 style="margin-top:14px">Le date da sapere</h3>
+      <ul class="dots">${LINEA.map(([d,t])=>`<li><b>${d}</b>: ${t}</li>`).join("")}</ul>
+    </div>
+  </div>
+  <button class="btn full" onclick="go('calma')">💙 E ora: 1 minuto di respiro</button>`;
+}
+
+/* ================= RIPASSA (carte) ================= */
+let cardFilter="smart", deck=[], ci=0, sessOk=0, sessNo=0;
+function buildDeck(){
+  let d=DOMANDE.map((x,i)=>i);
+  if(cardFilter==="smart"){
+    // prima le difficili, poi quelle nuove, infine quelle già sapute
+    const rev=shuffle(d.filter(i=>S.review[i])), nuove=shuffle(d.filter(i=>!S.review[i]&&!S.known[i])), sapute=shuffle(d.filter(i=>S.known[i]));
+    d=rev.concat(nuove, sapute.slice(0, Math.max(5, 15-rev.length-nuove.length)));
+    d=d.slice(0, Math.max(15, rev.length));
+  }
+  else if(cardFilter==="rev") d=shuffle(d.filter(i=>S.review[i]));
+  else if(cardFilter==="new") d=shuffle(d.filter(i=>!S.known[i]));
+  else if(cardFilter==="all") d=shuffle(d);
+  else d=shuffle(d.filter(i=>DOMANDE[i][0]===+cardFilter));
+  deck=d; ci=0; sessOk=0; sessNo=0;
+}
+function carte(){
+  app.innerHTML=`
+  <h2 style="margin-top:8px">🃏 Ripassa con le carte</h2>
+  <p class="muted">Leggi la domanda, rispondi <b>ad alta voce</b>, poi tocca la carta per vedere la risposta.</p>
+  <select id="flt" aria-label="Scegli le carte">
+    <option value="smart">⭐ Ripasso intelligente (consigliato)</option>
+    <option value="rev">Solo quelle da ripassare (${Object.keys(S.review).length})</option>
+    <option value="new">Solo quelle che non so ancora</option>
+    <option value="all">Tutte le domande (${DOMANDE.length})</option>
+    ${PARTI.map((p,i)=>`<option value="${i}">Parte ${i+1}: ${p}</option>`).join("")}
+  </select>
+  <div id="cardBox"></div>
+  <p class="muted" style="text-align:center;margin-top:10px">Da computer: <b>spazio</b> per girare, <b>→</b> la so, <b>←</b> da ripassare.</p>`;
+  $("#flt").value=cardFilter;
+  $("#flt").onchange=e=>{cardFilter=e.target.value;buildDeck();drawCard()};
+  buildDeck(); drawCard();
+}
+function drawCard(){
+  shush();
+  const box=$("#cardBox");
+  if(!deck.length){ box.innerHTML=`<div class="card" style="text-align:center"><h3>Nessuna carta qui 🎉</h3><p class="muted">${cardFilter==="rev"?"Non hai domande da ripassare.":cardFilter==="new"?"Le sai tutte! Bravissimo.":""}</p><button class="btn" onclick="cardFilter='smart';carte()">Ripasso intelligente</button></div>`; return }
+  if(ci>=deck.length){
+    const kn=Object.keys(S.known).length;
+    box.innerHTML=`<div class="card" style="text-align:center"><h2>Mazzo finito! 👏</h2><p>In questo giro: <b style="color:var(--green)">${sessOk} sapute</b> e <b style="color:var(--red)">${sessNo} da ripassare</b>.</p><p>In totale sai <b>${kn}</b> domande su ${DOMANDE.length}.</p><div class="row"><button class="btn" onclick="buildDeck();drawCard()">Un altro giro</button>${Object.keys(S.review).length?`<button class="btn alt" onclick="cardFilter='rev';carte()">Ripassa le difficili</button>`:""}</div></div>`;
+    return;
+  }
+  const n=deck[ci], [p,q,a,k]=DOMANDE[n];
+  box.innerHTML=`
+  <div class="dots-step" style="margin-top:14px"><i class="on" style="flex:${ci+1}"></i><i style="flex:${deck.length-ci-1}"></i></div>
+  <p class="muted" style="margin:0">Carta ${ci+1} di ${deck.length} · Parte ${p+1}: ${PARTI[p]} ${S.review[n]?"· <b style='color:var(--red)'>difficile</b>":S.known[n]?"· <b style='color:var(--green)'>✓ la sai</b>":""}</p>
+  <div class="flip"><div class="fc" id="fc" role="button" tabindex="0" aria-label="Carta: tocca per girare">
+    <div class="face"><div class="tag">Domanda</div><div class="q">${q}</div><div class="hint">👆 Tocca per vedere la risposta</div></div>
+    <div class="face back"><div class="tag">Risposta</div><p style="font-size:1.05rem">${a}</p><div>${k.map(x=>`<span class="kw">${x}</span>`).join("")}</div></div>
+  </div></div>
+  <div class="row" style="margin-bottom:10px"><button class="spk" onclick="speak(${JSON.stringify(q).replace(/"/g,'&quot;')})">🔊 Domanda</button><button class="spk" onclick="speak(${JSON.stringify(a).replace(/"/g,'&quot;')})">🔊 Risposta</button></div>
+  <div class="row" id="rate" style="visibility:hidden">
+    <button class="btn red" onclick="rate(0)">😕 Da ripassare</button>
+    <button class="btn green" onclick="rate(1)">😊 La so!</button>
+  </div>`;
+  $("#fc").onclick=flip;
+}
+function flip(){ const f=$("#fc"); if(!f) return; f.classList.toggle("on"); $("#rate").style.visibility="visible" }
+function rate(ok){
+  const n=deck[ci]; if(n===undefined) return;
+  if(ok){ S.known[n]=1; delete S.review[n]; sessOk++ } else { S.review[n]=1; delete S.known[n]; sessNo++ }
+  studied(); save(); ci++; drawCard();
+}
+document.addEventListener("keydown",e=>{
+  if(curView()!=="carte" || !$("#fc") || /SELECT|INPUT/.test(document.activeElement.tagName)) return;
+  if(e.key===" "||e.key==="Enter"){ e.preventDefault(); flip() }
+  else if($("#rate").style.visibility==="visible"){ if(e.key==="ArrowRight") rate(1); if(e.key==="ArrowLeft") rate(0) }
+});
+
+/* ================= QUIZ ================= */
+let qz=[], qi=0, score=0, errs=[];
+function quiz(){
+  app.innerHTML=`<h2 style="margin-top:8px">✅ Quiz</h2><p class="muted">10 domande a caso su ${QUIZ.length}. Nessuna fretta: non c'è il tempo.</p><div id="qBox"></div>`;
+  startQuiz();
+}
+function startQuiz(){ qz=shuffle(QUIZ.map((x,i)=>i)).slice(0,10); qi=0; score=0; errs=[]; drawQ() }
+function drawQ(){
+  const box=$("#qBox");
+  if(qi>=qz.length){
+    const pct=Math.round(score/qz.length*100), rec=pct>S.qbPct; if(rec) S.qbPct=pct; studied(); save();
+    const msg = score>=9?"Fantastico! Sei preparatissimo 🏆":score>=7?"Molto bene! Ancora un piccolo ripasso 👍":score>=5?"Buon inizio! Ripassa gli errori e riprova 💪":"Nessun problema: rileggi le lezioni e riprova, migliorerai subito 🌱";
+    box.innerHTML=`<div class="card" style="text-align:center"><div class="voto">${score}/${qz.length}</div><div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div><p style="margin-top:12px">${msg}${rec?"<br><b>🏅 Nuovo record!</b>":""}</p></div>
+    ${errs.length?`<div class="card"><h3>Gli errori da cui imparare</h3>${errs.map(i=>`<div class="err"><b>${QUIZ[i][0]}</b><br>✓ ${QUIZ[i][1][QUIZ[i][2]]} — <span class="muted">${QUIZ[i][3]}</span></div>`).join("")}</div>`:""}
+    <div class="row"><button class="btn" onclick="startQuiz()">Nuovo quiz</button><button class="btn alt" onclick="go('impara')">Rileggi le lezioni</button></div>`;
+    return;
+  }
+  const [q,opts,ok,sp]=QUIZ[qz[qi]];
+  const order=shuffle(opts.map((o,i)=>i));
+  box.innerHTML=`<div class="card">
+    <p class="muted" style="margin:0">Domanda ${qi+1} di ${qz.length} · Punti: ${score}</p>
+    <div class="dots-step">${qz.map((x,i)=>`<i class="${i<qi?"on":""}"></i>`).join("")}</div>
+    <h3>${q}</h3>
+    ${order.map(i=>`<button class="opt" data-i="${i}">${opts[i]}</button>`).join("")}
+    <div id="fb"></div>
+  </div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i, right=i===ok;
+    if(right) score++; else errs.push(qz[qi]);
+    box.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(+x.dataset.i===ok) x.classList.add("ok") });
+    if(!right) b.classList.add("no");
+    $("#fb").innerHTML=`<div class="fb ${right?"ok":"no"}"><b>${right?"Giusto! 🎉":"Quasi! La risposta giusta è in verde."}</b><br>${sp}</div><button class="btn full" style="margin-top:12px" id="nx">${qi+1<qz.length?"Avanti →":"Vedi il risultato"}</button>`;
+    $("#nx").onclick=()=>{qi++;drawQ();window.scrollTo(0,0)};
+    $("#nx").focus({preventScroll:true});
+  });
+}
+
+/* ================= PROVA L'ORALE ================= */
+let pq=null, sec=0, step=0, voceProf=true, giro=null;
+function prova(){
+  voceProf = pref("ar_voce")!=="0";
+  app.innerHTML=`
+  <h2 style="margin-top:8px">🎤 Prova l'interrogazione</h2>
+  <p class="muted">Il “professore” ti fa una domanda. Tu rispondi <b>ad alta voce</b>, come in classe. Se ti blocchi, chiedi un aiutino.</p>
+  <div class="card">
+    <h3>Il metodo per rispondere bene</h3>
+    <div class="steps5">
+      <div><b>1. Cosa?</b>Di cosa parlo</div>
+      <div><b>2. Quando?</b>Le date</div>
+      <div><b>3. Chi?</b>Persone e Stati</div>
+      <div><b>4. Perché?</b>Le cause</div>
+      <div><b>5. Come finisce?</b>Le conseguenze</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Scegli come allenarti</h3>
+    <select id="pf" aria-label="Argomento"><option value="all">Tutto il programma</option>${PARTI.map((p,i)=>`<option value="${i}">Solo parte ${i+1}: ${p}</option>`).join("")}</select>
+    <label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="vp" ${voceProf?"checked":""} style="width:22px;height:22px"> Il professore legge la domanda a voce 🔊</label>
+    <div class="row">
+      <button class="btn" id="b1">🎯 Una domanda alla volta</button>
+      <button class="btn gold" id="b5">📝 Interrogazione completa (5 domande)</button>
+    </div>
+  </div>
+  <div id="pBox"></div>`;
+  $("#vp").onchange=e=>{ voceProf=e.target.checked; pref("ar_voce",voceProf?"1":"0") };
+  $("#b1").onclick=()=>{ giro=null; nuovaDomanda() };
+  $("#b5").onclick=()=>{ iniziaGiro() };
+}
+function pool(){ const f=$("#pf").value; return DOMANDE.map((x,i)=>i).filter(i=>f==="all"||DOMANDE[i][0]===+f) }
+function iniziaGiro(){
+  let pl=pool();
+  // prova a prendere domande da parti diverse
+  const byPart={}; shuffle(pl).forEach(i=>{ (byPart[DOMANDE[i][0]]=byPart[DOMANDE[i][0]]||[]).push(i) });
+  const parts=shuffle(Object.keys(byPart)); let sel=[], k=0;
+  while(sel.length<5 && sel.length<pl.length){ const pp=byPart[parts[k%parts.length]]; if(pp.length) sel.push(pp.shift()); k++ }
+  giro={list:sel, idx:0, voti:[], tempo:0};
+  mostraDomanda(sel[0]);
+}
+function nuovaDomanda(){
+  const pl=pool(); let n; do{ n=pl[Math.floor(Math.random()*pl.length)] }while(pl.length>1 && n===pq);
+  mostraDomanda(n);
+}
+function mostraDomanda(n){
+  clearTimers(); shush();
+  pq=n; sec=0; step=0;
+  const q=DOMANDE[n][1];
+  $("#pBox").innerHTML=`
+  <div class="card">
+    ${giro?`<p class="muted" style="margin:0">Domanda ${giro.idx+1} di ${giro.list.length}</p><div class="dots-step">${giro.list.map((x,i)=>`<i class="${i<=giro.idx?"on":""}"></i>`).join("")}</div>`:""}
+    <div class="prof"><div class="av">👩‍🏫</div><div class="bubble">${q}</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px">
+      <button class="spk" onclick="speak(${JSON.stringify(q).replace(/"/g,'&quot;')})">🔊 Ripeti la domanda</button><span class="timer" id="tm">0:00</span>
+    </div>
+    <p class="muted" id="tip">Fai un respiro, ripeti la domanda con parole tue e inizia.</p>
+    <div id="aiuti"></div>
+    <div class="row" style="margin-top:12px" id="pBtns">
+      <button class="btn alt" onclick="aiutino()">💡 Aiutino</button>
+      <button class="btn" onclick="mostraRisp()">Ho finito: controlla</button>
+    </div>
+  </div>`;
+  $("#pBox").scrollIntoView({behavior:"smooth",block:"start"});
+  if(voceProf) timers.push(setTimeout(()=>speak(q),400));
+  timers.push(setInterval(()=>{
+    sec++; const t=$("#tm"); if(!t) return;
+    t.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+    const tip=$("#tip");
+    if(sec===25 && tip) tip.innerHTML="Ti sei bloccato? Parti da una <b>data</b> o da un <b>nome</b> che ricordi.";
+    if(sec===50 && tip) tip.innerHTML="Ottimo! Ora prova a dire una <b>causa</b> o una <b>conseguenza</b>.";
+    if(sec===90 && tip) tip.innerHTML="Chiudi con una frase: <i>«In conclusione…»</i>";
+  },1000));
+}
+function aiutino(){
+  const k=DOMANDE[pq][3];
+  if(step<k.length) step++;
+  $("#aiuti").innerHTML=`<div class="ricorda" style="margin-top:12px"><b>Parole chiave:</b><br>${k.slice(0,step).map(x=>`<span class="kw">${x}</span>`).join("")}${step<k.length?`<br><span class="muted">Tocca di nuovo per un'altra parola.</span>`:""}</div>`;
+}
+function mostraRisp(){
+  clearTimers(); shush();
+  const [p,q,a,k]=DOMANDE[pq];
+  S.prove=(S.prove||0)+1; if(giro) giro.tempo+=sec; studied(); save();
+  $("#tip").remove();
+  $("#pBtns").outerHTML=`
+  <div class="info" style="margin-top:12px"><div class="head-row"><b>Risposta modello:</b><button class="spk" onclick="speak(${JSON.stringify(a).replace(/"/g,'&quot;')})">🔊</button></div>${a}<div style="margin-top:6px">${k.map(x=>`<span class="kw">${x}</span>`).join("")}</div></div>
+  <p><b>Come è andata?</b> Hai detto le parole chiave?</p>
+  <div class="row">
+    <button class="btn green" onclick="valuta(1)">😊 Bene</button>
+    <button class="btn gold" onclick="valuta(0.5)">😐 Così così</button>
+    <button class="btn red" onclick="valuta(0)">😕 Da rifare</button>
+  </div>`;
+}
+function valuta(v){
+  if(v===1){ S.known[pq]=1; delete S.review[pq] }
+  else if(v===0){ S.review[pq]=1; delete S.known[pq] }
+  save();
+  if(giro){
+    giro.voti.push(v); giro.idx++;
+    if(giro.idx<giro.list.length) return mostraDomanda(giro.list[giro.idx]);
+    return resoconto();
+  }
+  toast(v===1?"Ottimo! Risposta da interrogazione 🌟":v===0?"Nessun problema: la trovi tra le “da ripassare” 💪":"Ci sei quasi! Rileggi le parole chiave 👍");
+  nuovaDomanda();
+}
+function resoconto(){
+  const tot=giro.voti.reduce((a,b)=>a+b,0), n=giro.voti.length;
+  const voto=Math.round((4+6*tot/n)*2)/2;
+  const min=Math.floor(giro.tempo/60), s=giro.tempo%60;
+  const msg = voto>=8?"Sei pronto! Entra in classe a testa alta. 🌟":voto>=6.5?"Buona preparazione! Ripassa le domande segnate e sarai perfetto.":"Stai costruendo le basi. Ripassa le difficili e rifai la prova: vedrai la differenza!";
+  $("#pBox").innerHTML=`
+  <div class="card" style="text-align:center">
+    <div class="tag">Il tuo resoconto</div>
+    <div class="voto">${String(voto).replace(".",",")}</div>
+    <p class="muted">voto indicativo · ${n} domande · ${min}:${String(s).padStart(2,"0")} minuti di risposta</p>
+    <p>${msg}</p>
+  </div>
+  <div class="card">
+    ${giro.list.map((i,j)=>`<p>${giro.voti[j]===1?"😊":giro.voti[j]===0?"😕":"😐"} ${DOMANDE[i][1]}</p>`).join("")}
+  </div>
+  <div class="row"><button class="btn" onclick="iniziaGiro()">Nuova interrogazione</button>${giro.voti.some(v=>v<1)?`<button class="btn alt" onclick="cardFilter='rev';go('carte')">Ripassa le difficili</button>`:""}</div>`;
+  $("#pBox").scrollIntoView({behavior:"smooth",block:"start"});
+  giro=null;
+}
+
+/* ================= CALMA ================= */
+function calma(){
+  app.innerHTML=`
+  <h2 style="margin-top:8px">💙 Trova la calma</h2>
+  <p class="muted">Essere un po' agitati è normale: vuol dire che ci tieni. Ecco come trasformare l'ansia in sicurezza.</p>
+
+  <div class="card">
+    <h3>1. Respira (1 minuto)</h3>
+    <p>Segui il cerchio: si gonfia mentre inspiri, si sgonfia mentre espiri. Le spalle giù, rilassate.</p>
+    <div class="breath"><div class="circle" id="circ">Pronto?</div>
+    <button class="btn" style="margin-top:14px" id="bBtn">▶ Inizia a respirare</button></div>
+  </div>
+
+  <div class="card">
+    <h3>2. Prima di rispondere</h3>
+    <ul class="dots">
+      <li><b>Ascolta tutta la domanda</b>. Non c'è fretta.</li>
+      <li><b>Conta fino a 3</b> nella testa. Una piccola pausa sembra sicurezza, non insicurezza.</li>
+      <li><b>Ripeti la domanda</b> con parole tue: «Mi chiede quali riforme fece Giolitti nel 1904…». Così prendi tempo e ti organizzi.</li>
+      <li>Usa il metodo: <b>Cosa – Quando – Chi – Perché – Come finisce</b>.</li>
+      <li><b>Guarda il professore</b> e parla piano. Chi parla piano sembra preparato.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>3. Frasi per iniziare</h3>
+    <p class="muted">La prima frase è la più difficile. Imparane una per ogni argomento: dopo il resto viene da sé.</p>
+    ${FRASI_AVVIO.map(([t,f])=>`<details><summary>${t}</summary><p style="margin:.5rem 0 0">${f}</p></details>`).join("")}
+    <h3 style="margin-top:14px">Frasi per collegare e concludere</h3>
+    <ul class="dots">${COLLEGA.map(c=>`<li>${c}</li>`).join("")}</ul>
+  </div>
+
+  <div class="card">
+    <h3>4. Se ti blocchi</h3>
+    <ul class="dots">
+      <li>Parti da <b>una cosa che sai</b>: una data, un nome, un luogo. Da lì colleghi il resto.</li>
+      <li>Usa i <b>collegamenti</b>: tutto parte dalla crisi di fine Ottocento e dalla svolta di Giolitti.</li>
+      <li>Puoi dire con calma: <i>«Posso partire da un esempio?»</i> oppure <i>«Mi permetta di ricollegarmi a…»</i>.</li>
+      <li>Se proprio non ricordi, dillo con sincerità e <b>parla di ciò che sai</b> sullo stesso tema. È meglio del silenzio.</li>
+    </ul>
+    <div class="ricorda">💡 <b>I “ganci” dell'età giolittiana:</b> <b>1898</b> cannonate a Milano · <b>1903</b> arriva Giolitti · <b>1904</b> riforme · <b>1912</b> il voto · <b>1913</b> Patto Gentiloni · <b>1914</b> la fine.</div>
+  </div>
+
+  <div class="card">
+    <h3>5. Il giorno dell'interrogazione</h3>
+    <ul class="dots">
+      <li>Dormi bene la notte prima: il cervello ricorda di più.</li>
+      <li>Fai colazione e bevi un po' d'acqua.</li>
+      <li>La mattina usa solo il <b>⚡ Ripasso lampo</b>. Niente di nuovo.</li>
+      <li>Prima di entrare: 3 respiri lenti e pensa <i>«Io ho studiato. Io lo so.»</i></li>
+    </ul>
+    <button class="btn gold full" onclick="go('impara-lampo')">⚡ Apri il ripasso lampo</button>
+  </div>
+
+  <div class="card" style="text-align:center;background:#2B4C7E;color:#fff;border:none">
+    <p style="font-family:Fraunces,serif;font-size:1.25rem;margin:0" id="frase">${INCORAGGIA[0]}</p>
+    <button class="btn" style="background:#fff;color:#2B4C7E;margin-top:12px" onclick="altraFrase()">Un'altra frase ✨</button>
+  </div>`;
+  $("#bBtn").onclick=startBreath;
+}
+let fIdx=0;
+function altraFrase(){ fIdx=(fIdx+1)%INCORAGGIA.length; $("#frase").textContent=INCORAGGIA[fIdx] }
+function startBreath(){
+  clearTimers();
+  const c=$("#circ"), b=$("#bBtn"); let cycles=0, f=0;
+  b.textContent="Respira con me…"; b.disabled=true;
+  const fasi=[["Inspira dal naso…",4000,1],["Trattieni",2000,1],["Espira piano dalla bocca…",6000,.6]];
+  function next(){
+    if(!$("#circ")) return;
+    if(f===0 && cycles>=5){ c.style.transform="scale(.8)"; c.textContent="Bravo! Ora sei più calmo 💙"; b.textContent="▶ Ripeti"; b.disabled=false; return }
+    const [txt,ms,sc]=fasi[f];
+    c.style.transitionDuration=ms+"ms"; c.style.transform=`scale(${sc})`; c.textContent=txt;
+    f=(f+1)%3; if(f===0) cycles++;
+    timers.push(setTimeout(next,ms));
+  }
+  next();
+}
+
+try{
+  render();
+  var st=document.getElementById("static"); if(st) st.parentNode.removeChild(st);
+  document.getElementById("tabs").style.display="flex";
+  document.getElementById("topBtns").style.display="flex";
+}catch(e){ if(app) app.innerHTML=""; }
+</script>
+</body>
+</html>
